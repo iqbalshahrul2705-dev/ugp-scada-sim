@@ -1,8 +1,8 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "1.1",
   "project": "UGP SCADA-Sim",
   "scenario": "BL-001",
-  "educational_disclaimer": "Fictional synthetic microgrid topology. No real utility impedances, proprietary tags, or confidential BSA limits.",
+  "educational_disclaimer": "Fictional synthetic microgrid topology. All modeled capacities, impedances, tie limits, and thresholds are synthetic [ASSUMPTION] values and do not represent real utility data.",
   "default_seed": 42,
   "nominal_frequency_hz": 50.0,
   "assumption_marker": "[ASSUMPTION]",
@@ -20,29 +20,34 @@
     {
       "id": "CCGT_MAIN",
       "type": "combined_cycle_gas_turbine",
-      "rated_power_mw": 220.0,
+      "fuel": "natural_gas_baseline",
+      "rated_power_mw": {"value": 220.0, "assumption": "[ASSUMPTION]", "replacement": "Approved plant nameplate and net dependable capacity test"},
       "components": [
-        {"id": "GT1", "type": "gas_turbine", "rated_power_mw": 35.0},
-        {"id": "GT2", "type": "gas_turbine", "rated_power_mw": 35.0},
-        {"id": "GT3", "type": "gas_turbine", "rated_power_mw": 35.0},
-        {"id": "GT4", "type": "gas_turbine", "rated_power_mw": 35.0},
-        {"id": "ST1", "type": "steam_turbine", "rated_power_mw": 40.0},
-        {"id": "ST2", "type": "steam_turbine", "rated_power_mw": 40.0}
+        {"id": "GT1", "type": "gas_turbine", "rated_power_mw": 35.0, "assumption": "[ASSUMPTION]"},
+        {"id": "GT2", "type": "gas_turbine", "rated_power_mw": 35.0, "assumption": "[ASSUMPTION]"},
+        {"id": "GT3", "type": "gas_turbine", "rated_power_mw": 35.0, "assumption": "[ASSUMPTION]"},
+        {"id": "GT4", "type": "gas_turbine", "rated_power_mw": 35.0, "assumption": "[ASSUMPTION]"},
+        {"id": "ST1", "type": "steam_turbine", "rated_power_mw": 40.0, "assumption": "[ASSUMPTION]"},
+        {"id": "ST2", "type": "steam_turbine", "rated_power_mw": 40.0, "assumption": "[ASSUMPTION]"}
       ],
       "inertia_h_s": {"value": 4.5, "assumption": "[ASSUMPTION]", "replacement": "OEM combined-cycle unit acceptance test and measured swing data"}
     },
     {
       "id": "OCGT_AURORA",
       "type": "hydrogen_ready_ocgt_ccgt",
-      "rated_power_mw": 90.0,
-      "h2_ready_rated_power_mw": 130.0,
-      "hydrogen_blend_pct": {"min": 0.0, "max": 75.0, "assumption": "[ASSUMPTION]", "replacement": "OEM fuel derating and combustion test curves"},
+      "rated_power_mw": {"value": 90.0, "assumption": "[ASSUMPTION]", "replacement": "OEM OCGT site-rated capacity"},
+      "h2_ready_rated_power_mw": {"value": 130.0, "assumption": "[ASSUMPTION]", "replacement": "OEM combined-cycle expansion rating"},
+      "hydrogen_blend_pct": {"min": 0.0, "max": 75.0, "basis": "volumetric", "assumption": "[ASSUMPTION]", "replacement": "OEM fuel derating and combustion test curves"},
+      "lhv_mj_per_nm3": {
+        "h2": {"value": 10.8, "assumption": "[ASSUMPTION]"},
+        "ch4": {"value": 35.8, "assumption": "[ASSUMPTION]"}
+      },
       "inertia_h_s": {"value": 3.5, "assumption": "[ASSUMPTION]", "replacement": "OEM generator inertia test data"}
     },
     {
       "id": "SOLAR_FARM",
       "type": "utility_scale_pv",
-      "rated_power_mw": 100.0,
+      "rated_power_mw": {"value": 100.0, "assumption": "[ASSUMPTION]", "replacement": "Approved AC inverter nameplate capacity"},
       "inertia_h_s": {"value": 0.0, "assumption": "[ASSUMPTION]", "replacement": "Validated grid-following or grid-forming inverter model"},
       "cloud_ramp": {
         "enabled": true,
@@ -71,8 +76,8 @@
       "voltages_kv": [132, 33, 11],
       "load_class": "mixed_industrial",
       "transformers": [
-        {"id": "PMU_T1", "nominal_power_mva": 120.0, "percent_z": {"value": 12.0, "assumption": "[ASSUMPTION]", "replacement": "Nameplate and factory test report"}},
-        {"id": "PMU_T2", "nominal_power_mva": 120.0, "percent_z": {"value": 12.0, "assumption": "[ASSUMPTION]", "replacement": "Nameplate and factory test report"}}
+        {"id": "PMU_T1", "voltage_ratio_kv": "132/33/11", "nominal_power_mva": {"value": 120.0, "assumption": "[ASSUMPTION]"}, "percent_z": {"value": 12.0, "assumption": "[ASSUMPTION]", "replacement": "Nameplate and factory test report"}},
+        {"id": "PMU_T2", "voltage_ratio_kv": "132/33/11", "nominal_power_mva": {"value": 120.0, "assumption": "[ASSUMPTION]"}, "percent_z": {"value": 12.0, "assumption": "[ASSUMPTION]", "replacement": "Nameplate and factory test report"}}
       ]
     },
     {
@@ -80,8 +85,8 @@
       "voltages_kv": [132, 33],
       "load_class": "wafer_fab",
       "transformers": [
-        {"id": "NORTH_T1", "nominal_power_mva": 90.0, "percent_z": {"value": 12.5, "assumption": "[ASSUMPTION]", "replacement": "Nameplate and factory test report"}},
-        {"id": "NORTH_T2", "nominal_power_mva": 90.0, "percent_z": {"value": 12.5, "assumption": "[ASSUMPTION]", "replacement": "Nameplate and factory test report"}}
+        {"id": "NORTH_T1", "voltage_ratio_kv": "132/33", "nominal_power_mva": {"value": 90.0, "assumption": "[ASSUMPTION]"}, "percent_z": {"value": 12.5, "assumption": "[ASSUMPTION]", "replacement": "Nameplate and factory test report"}},
+        {"id": "NORTH_T2", "voltage_ratio_kv": "132/33", "nominal_power_mva": {"value": 90.0, "assumption": "[ASSUMPTION]"}, "percent_z": {"value": 12.5, "assumption": "[ASSUMPTION]", "replacement": "Nameplate and factory test report"}}
       ]
     },
     {
@@ -89,8 +94,8 @@
       "voltages_kv": [132, 33],
       "load_class": "wafer_fab",
       "transformers": [
-        {"id": "WEST_T1", "nominal_power_mva": 90.0, "percent_z": {"value": 12.5, "assumption": "[ASSUMPTION]", "replacement": "Nameplate and factory test report"}},
-        {"id": "WEST_T2", "nominal_power_mva": 90.0, "percent_z": {"value": 12.5, "assumption": "[ASSUMPTION]", "replacement": "Nameplate and factory test report"}}
+        {"id": "WEST_T1", "voltage_ratio_kv": "132/33", "nominal_power_mva": {"value": 90.0, "assumption": "[ASSUMPTION]"}, "percent_z": {"value": 12.5, "assumption": "[ASSUMPTION]", "replacement": "Nameplate and factory test report"}},
+        {"id": "WEST_T2", "voltage_ratio_kv": "132/33", "nominal_power_mva": {"value": 90.0, "assumption": "[ASSUMPTION]"}, "percent_z": {"value": 12.5, "assumption": "[ASSUMPTION]", "replacement": "Nameplate and factory test report"}}
       ]
     },
     {
@@ -98,8 +103,12 @@
       "voltages_kv": [132, 33, 11],
       "load_class": "mixed_industrial",
       "transformers": [
-        {"id": "EAST_T1", "nominal_power_mva": 90.0, "percent_z": {"value": 12.5, "assumption": "[ASSUMPTION]", "replacement": "Nameplate and factory test report"}},
-        {"id": "EAST_T2", "nominal_power_mva": 30.0, "percent_z": {"value": 10.0, "assumption": "[ASSUMPTION]", "replacement": "Nameplate and factory test report"}}
+        {"id": "EAST_T1", "voltage_ratio_kv": "132/33", "nominal_power_mva": {"value": 90.0, "assumption": "[ASSUMPTION]"}, "percent_z": {"value": 12.5, "assumption": "[ASSUMPTION]", "replacement": "Nameplate and factory test report"}},
+        {"id": "EAST_T2", "voltage_ratio_kv": "33/11", "nominal_power_mva": {"value": 30.0, "assumption": "[ASSUMPTION]"}, "percent_z": {"value": 10.0, "assumption": "[ASSUMPTION]", "replacement": "Nameplate and factory test report"}}
+      ],
+      "alternate_ties": [
+        {"id": "EAST_33KV_TIE", "from_substation": "PMU", "voltage_kv": 33, "capacity_mva": {"value": 60.0, "assumption": "[ASSUMPTION]"}, "backup_for": "EAST_T1", "replacement": "Approved 33 kV intertie cable thermal rating"},
+        {"id": "EAST_11KV_RING", "from_substation": "SOUTH", "voltage_kv": 11, "capacity_mva": {"value": 15.0, "assumption": "[ASSUMPTION]"}, "backup_for": "EAST_T2", "replacement": "Approved 11 kV ring feeder rating"}
       ]
     },
     {
@@ -107,13 +116,13 @@
       "voltages_kv": [33, 11],
       "load_class": "commercial",
       "transformers": [
-        {"id": "SOUTH_T1", "nominal_power_mva": 15.0, "percent_z": {"value": 8.0, "assumption": "[ASSUMPTION]", "replacement": "Nameplate and factory test report"}},
-        {"id": "SOUTH_T2", "nominal_power_mva": 15.0, "percent_z": {"value": 8.0, "assumption": "[ASSUMPTION]", "replacement": "Nameplate and factory test report"}}
+        {"id": "SOUTH_T1", "voltage_ratio_kv": "33/11", "nominal_power_mva": {"value": 15.0, "assumption": "[ASSUMPTION]"}, "percent_z": {"value": 8.0, "assumption": "[ASSUMPTION]", "replacement": "Nameplate and factory test report"}},
+        {"id": "SOUTH_T2", "voltage_ratio_kv": "33/11", "nominal_power_mva": {"value": 15.0, "assumption": "[ASSUMPTION]"}, "percent_z": {"value": 8.0, "assumption": "[ASSUMPTION]", "replacement": "Nameplate and factory test report"}}
       ]
     }
   ],
   "n_minus_one": {
-    "tiebreaker": "Each substation shall retain supply from at least one alternate transformer or tie path.",
+    "tiebreaker": "Each substation retains supply via its remaining parallel transformer or documented alternate inter-substation tie (e.g., EAST_33KV_TIE from PMU for EAST_T1 outage).",
     "transformer_capacity_limit_pct": {"value": 100.0, "assumption": "[ASSUMPTION]", "replacement": "Approved thermal rating, ambient temperature, and cooling state"},
     "contingencies": [
       "TIE_LINE_LOSS",
@@ -138,16 +147,15 @@
     "replacement": "Contracted wafer-fab equipment ride-through requirement or approved facility-specific SEMI F47 curve"
   },
   "ufls": {
-    "commercial_load_priority": "shed_before_wafer_fab",
     "load_class_priority": ["commercial", "mixed_industrial", "wafer_fab"],
     "reclose_or_reset_frequency_hz": {"value": 49.5, "assumption": "[ASSUMPTION]", "replacement": "Approved relay settings and protection coordination study"},
+    "deadtime_s": {"value": 0.100, "assumption": "[ASSUMPTION]", "replacement": "Relay manufacturer and protection coordination study"},
     "tiers": [
-      {"id": "UFLS_1", "frequency_hz": 49.20, "shed_fraction_pct": 10.0, "target": "commercial", "assumption": "[ASSUMPTION]", "replacement": "Approved relay setting"},
-      {"id": "UFLS_2", "frequency_hz": 49.00, "shed_fraction_pct": 10.0, "target": "commercial", "assumption": "[ASSUMPTION]", "replacement": "Approved relay setting"},
-      {"id": "UFLS_3", "frequency_hz": 48.80, "shed_fraction_pct": 15.0, "target": "commercial_remaining", "assumption": "[ASSUMPTION]", "replacement": "Approved relay setting"},
-      {"id": "UFLS_4", "frequency_hz": 48.60, "shed_fraction_pct": 10.0, "target": "wafer_fab", "assumption": "[ASSUMPTION]", "replacement": "Approved relay setting"},
-      {"id": "UFLS_5", "frequency_hz": 48.40, "shed_fraction_pct": 15.0, "target": "wafer_fab", "assumption": "[ASSUMPTION]", "replacement": "Approved relay setting"}
-    ],
-    "deadtime_s": {"value": 0.100, "assumption": "[ASSUMPTION]", "replacement": "Relay manufacturer and protection coordination study"}
+      {"id": "UFLS_1", "frequency_hz": 49.20, "shed_fraction_pct": 15.0, "target": "commercial", "assumption": "[ASSUMPTION]", "replacement": "Approved relay setting"},
+      {"id": "UFLS_2", "frequency_hz": 49.00, "shed_fraction_pct": 20.0, "target": "commercial", "assumption": "[ASSUMPTION]", "replacement": "Approved relay setting"},
+      {"id": "UFLS_3", "frequency_hz": 48.80, "shed_fraction_pct": 15.0, "target": "mixed_industrial", "assumption": "[ASSUMPTION]", "replacement": "Approved relay setting"},
+      {"id": "UFLS_4", "frequency_hz": 48.60, "shed_fraction_pct": 15.0, "target": "mixed_industrial", "assumption": "[ASSUMPTION]", "replacement": "Approved relay setting"},
+      {"id": "UFLS_5", "frequency_hz": 48.40, "shed_fraction_pct": 10.0, "target": "wafer_fab", "assumption": "[ASSUMPTION]", "replacement": "Approved relay setting"}
+    ]
   }
 }
